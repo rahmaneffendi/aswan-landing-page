@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASWAN | Websites & Mobile Apps</title>
+  <meta name="description" content="ASWAN builds modern websites and mobile apps for ambitious brands and growing businesses." />
+  <style>
+    :root {
+      --radius: 22px;
+      --max: 1180px;
+      --primary: #1c8cff;
+      --primary-2: #5cc8ff;
+      --bg: #f6f9ff;
+      --bg-soft: #ffffff;
+      --card: rgba(255, 255, 255, 0.84);
+      --line: rgba(11, 21, 48, 0.1);
+      --text: #0b1530;
+      --muted: #5f6f8f;
+      --nav: rgba(246, 249, 255, 0.82);
+      --shadow: 0 18px 45px rgba(19, 45, 89, 0.08);
+      --hero-grad-1: rgba(28, 140, 255, 0.12);
+      --hero-grad-2: rgba(92, 200, 255, 0.1);
+      --device-bg: linear-gradient(180deg, #0c1a38, #122b5e);
+      --device-screen: linear-gradient(180deg, #fafdff, #e9f3ff);
+      --window-top: #e8f1ff;
+      --window-border: #d8e6ff;
+      --ui-surface: #f7fbff;
+      --ui-alt: #eff6ff;
+      --ui-border: #dbe7fb;
+      --ui-line: #dfeafb;
+      --ui-accent: #bfdcff;
+      --pill-bg: rgba(255, 255, 255, 0.78);
+    }
+
+    body.dark {
+      --bg: #071126;
+      --bg-soft: #0c1a38;
+      --card: rgba(255, 255, 255, 0.06);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #eef4ff;
+      --muted: #b7c4df;
+      --nav: rgba(5, 12, 25, 0.72);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      --hero-grad-1: rgba(28, 140, 255, 0.18);
+      --hero-grad-2: rgba(92, 200, 255, 0.14);
+      --device-bg: linear-gradient(180deg, #0c1a38, #122b5e);
+      --device-screen: linear-gradient(180deg, #fafdff, #e9f3ff);
+      --window-top: #e8f1ff;
+      --window-border: #d8e6ff;
+      --ui-surface: #f7fbff;
+      --ui-alt: #eff6ff;
+      --ui-border: #dbe7fb;
+      --ui-line: #dfeafb;
+      --ui-accent: #bfdcff;
+      --pill-bg: rgba(255, 255, 255, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, var(--hero-grad-1), transparent 30%),
+        radial-gradient(circle at 85% 15%, var(--hero-grad-2), transparent 22%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 92px 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      background: var(--pill-bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-2), var(--primary));
+      box-shadow: 0 0 18px rgba(28, 140, 255, 0.8);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      gap: 18px;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(92, 200, 255, 0.22), rgba(28, 140, 255, 0.12));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-btn,
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .menu-btn:hover,
+    .theme-btn:hover {
+      background: var(--card);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white;
+      box-shadow: 0 16px 40px rgba(28, 140, 255, 0.25);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 56px 0 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin: 20px 0 18px;
+      max-width: 12ch;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 62ch;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+      max-width: 700px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .visual-card {
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      backdrop-filter: blur(18px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-card::before {
+      content: "";
+      position: absolute;
+      inset: -30% auto auto -10%;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(92,200,255,0.18), transparent 65%);
+    }
+
+    .app-window {
+      position: relative;
+      z-index: 1;
+      background: var(--ui-surface);
+      border-radius: 24px;
+      color: #0f1a33;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    .window-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--window-top);
+      border-bottom: 1px solid var(--window-border);
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #b7c8e8;
+    }
+
+    .window-body {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      min-height: 390px;
+    }
+
+    .ui-main {
+      padding: 22px;
+      display: grid;
+      gap: 18px;
+      background: linear-gradient(180deg, #fbfdff 0%, #eef5ff 100%);
+    }
+
+    .ui-card,
+    .mini-card,
+    .device {
+      border-radius: 18px;
+      background: white;
+      border: 1px solid var(--ui-border);
+      box-shadow: 0 10px 30px rgba(44, 86, 150, 0.08);
+    }
+
+    .ui-card {
+      padding: 18px;
+    }
+
+    .ui-title {
+      height: 16px;
+      width: 46%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1c8cff, #8dd7ff);
+      margin-bottom: 14px;
+    }
+
+    .ui-line {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--ui-line);
+      margin-bottom: 10px;
+    }
+
+    .ui-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mini-card {
+      padding: 14px;
+      min-height: 88px;
+    }
+
+    .mini-card .ui-line:first-child {
+      width: 70%;
+      background: var(--ui-accent);
+      height: 12px;
+    }
+
+    .ui-side {
+      background: var(--ui-alt);
+      border-left: 1px solid #d9e6fa;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+    }
+
+    .device {
+      width: 220px;
+      height: 420px;
+      border-radius: 34px;
+      padding: 12px;
+      background: var(--device-bg);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: white;
+    }
+
+    .device-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 26px;
+      background: var(--device-screen);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .device-screen::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      right: -20px;
+      top: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(28,140,255,0.18), transparent 65%);
+    }
+
+    .app-chip {
+      display: inline-block;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #27508f;
+      background: #ddecff;
+      margin-bottom: 14px;
+    }
+
+    .device-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: #d8e8fb;
+      margin-bottom: 12px;
+    }
+
+    .device-panel {
+      margin-top: 14px;
+      background: white;
+      border: 1px solid var(--ui-border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(34, 72, 130, 0.08);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-top: 14px;
+    }
+
+    .section-head p {
+      max-width: 54ch;
+      color: var(--muted);
+    }
+
+    .service-grid,
+    .feature-grid,
+    .process-grid,
+    .testimonial-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .service-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .process-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .testimonial-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(92, 200, 255, 0.4);
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(92, 200, 255, 0.22), rgba(28, 140, 255, 0.12));
+      border: 1px solid var(--line);
+    }
+
+    .card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 10px;
+    }
+
+    .card p,
+    .card li,
+    .quote {
+      color: var(--muted);
+    }
+
+    .list {
+      margin-top: 14px;
+      padding-left: 18px;
+    }
+
+    .list li + li {
+      margin-top: 8px;
+    }
+
+    .featured-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--card), rgba(255,255,255,0.03));
+      box-shadow: var(--shadow);
+    }
+
+    .feature-panel {
+      padding: 28px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+    }
+
+    body:not(.dark) .feature-panel {
+      background: rgba(255,255,255,0.7);
+    }
+
+    .feature-panel h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .kpi {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+    }
+
+    body:not(.dark) .kpi {
+      background: rgba(255,255,255,0.78);
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .process-step {
+      position: relative;
+    }
+
+    .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      margin-bottom: 14px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white;
+      box-shadow: 0 12px 30px rgba(28, 140, 255, 0.3);
+    }
+
+    .quote {
+      font-size: 1.02rem;
+      margin-bottom: 18px;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(92, 200, 255, 0.24), rgba(28, 140, 255, 0.18));
+      border: 1px solid var(--line);
+    }
+
+    .cta {
+      text-align: center;
+    }
+
+    .cta-box {
+      padding: 42px 24px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(16, 37, 79, 0.95), rgba(8, 18, 37, 0.95));
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      color: #eef4ff;
+    }
+
+    body:not(.dark) .cta-box {
+      background: linear-gradient(135deg, #0f4fb8, #082d69);
+    }
+
+    .cta-box::before,
+    .cta-box::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .cta-box::before {
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(92,200,255,0.18), transparent 65%);
+      left: -60px;
+      top: -60px;
+    }
+
+    .cta-box::after {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(28,140,255,0.18), transparent 65%);
+      right: -80px;
+      bottom: -80px;
+    }
+
+    .cta-box > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      margin: 18px auto 12px;
+      max-width: 12ch;
+    }
+
+    .cta p {
+      color: rgba(238, 244, 255, 0.82);
+      max-width: 60ch;
+      margin: 0 auto;
+    }
+
+    .contact-strip {
+      margin-top: 26px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: rgba(238, 244, 255, 0.82);
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .featured-box,
+      .service-grid,
+      .feature-grid,
+      .process-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .window-body {
+        grid-template-columns: 1fr;
+      }
+
+      .ui-side {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: calc(100% + 10px);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+        border-radius: 20px;
+        background: var(--bg-soft);
+        border: 1px solid var(--line);
+        display: none;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .hero-grid,
+      .featured-box,
+      .service-grid,
+      .feature-grid,
+      .process-grid,
+      .testimonial-grid,
+      .hero-stats,
+      .kpis {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .device {
+        width: 100%;
+        max-width: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">
+          <img src="/mnt/data/a_digital_graphic_logo_for_aswan_features_a_modern.png" alt="ASWAN logo" />
+        </span>
+        <span>ASWAN</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#process">Process</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark mode">🌙</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="pill">Where intelligence takes form</span>
+          <h1>We build websites and mobile apps that move businesses forward.</h1>
+          <p class="lead">
+            ASWAN creates modern digital products for brands that want better design, faster performance, and real business results. From high-converting websites to intuitive mobile apps, we turn ideas into polished experiences people love to use.
+          </p>
+          <div class="btns">
+            <a href="#contact" class="btn btn-primary">Start Your Project</a>
+            <a href="#services" class="btn btn-secondary">Explore Services</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>Web</strong>
+              <span>Conversion-focused websites for brands, services, and startups.</span>
+            </div>
+            <div class="stat">
+              <strong>Apps</strong>
+              <span>Mobile experiences designed for speed, clarity, and engagement.</span>
+            </div>
+            <div class="stat">
+              <strong>UX</strong>
+              <span>Smart interfaces shaped around users, growth, and simplicity.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="visual-card">
+            <div class="app-window">
+              <div class="window-top">
+                <div class="dots"><span></span><span></span><span></span></div>
+                <small>ASWAN Product Preview</small>
+              </div>
+              <div class="window-body">
+                <div class="ui-main">
+                  <div class="ui-card">
+                    <div class="ui-title"></div>
+                    <div class="ui-line"></div>
+                    <div class="ui-line" style="width: 82%;"></div>
+                    <div class="ui-line" style="width: 65%;"></div>
+                  </div>
+                  <div class="ui-grid">
+                    <div class="mini-card">
+                      <div class="ui-line"></div>
+                      <div class="ui-line"></div>
+                      <div class="ui-line" style="width: 60%;"></div>
+                    </div>
+                    <div class="mini-card">
+                      <div class="ui-line"></div>
+                      <div class="ui-line"></div>
+                      <div class="ui-line" style="width: 50%;"></div>
+                    </div>
+                    <div class="mini-card">
+                      <div class="ui-line"></div>
+                      <div class="ui-line"></div>
+                      <div class="ui-line" style="width: 65%;"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ui-side">
+                  <div class="device">
+                    <div class="device-screen">
+                      <span class="app-chip">Mobile App UI</span>
+                      <div class="device-bar" style="width: 70%; background:#a9d0ff;"></div>
+                      <div class="device-bar" style="width: 92%;"></div>
+                      <div class="device-bar" style="width: 82%;"></div>
+                      <div class="device-panel">
+                        <div class="device-bar" style="width: 56%; background:#bdd9ff;"></div>
+                        <div class="device-bar" style="width: 100%;"></div>
+                        <div class="device-bar" style="width: 78%;"></div>
+                      </div>
+                      <div class="device-panel">
+                        <div class="device-bar" style="width: 48%; background:#bdd9ff;"></div>
+                        <div class="device-bar" style="width: 88%;"></div>
+                        <div class="device-bar" style="width: 64%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="pill">Core Services</span>
+            <h2>Digital products built for clarity, speed, and growth.</h2>
+          </div>
+          <p>
+            We focus on the essentials that help modern businesses launch stronger online: strategic websites, polished mobile apps, intuitive user experiences, and dependable development execution.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="card reveal">
+            <div class="icon">🌐</div>
+            <h3>Website Design & Development</h3>
+            <p>Beautiful, responsive websites tailored to your brand and designed to convert visitors into customers.</p>
+            <ul class="list">
+              <li>Business websites and landing pages</li>
+              <li>Corporate and portfolio sites</li>
+              <li>Fast, mobile-first development</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon">📱</div>
+            <h3>Mobile App Creation</h3>
+            <p>Custom app experiences for iOS and Android with clean design, smooth navigation, and user-centered flows.</p>
+            <ul class="list">
+              <li>MVP app development</li>
+              <li>Customer-facing mobile products</li>
+              <li>Scalable feature planning</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon">✨</div>
+            <h3>UI/UX Design Systems</h3>
+            <p>Consistent interfaces and smarter interaction design that help your product feel premium and easy to use.</p>
+            <ul class="list">
+              <li>Wireframes and product flows</li>
+              <li>Design systems and components</li>
+              <li>Usability-driven interface design</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solutions">
+      <div class="container">
+        <div class="featured-box reveal">
+          <div class="feature-panel">
+            <span class="pill">What We Deliver</span>
+            <h3>From idea to launch, we shape digital experiences that feel modern and perform with purpose.</h3>
+            <p>
+              ASWAN works with founders, startups, and established companies to create products that not only look good, but also support business goals. Every page, every screen, and every interaction is built with intention.
+            </p>
+            <div class="kpis">
+              <div class="kpi">
+                <strong>01</strong>
+                <span>Strategy-led website planning</span>
+              </div>
+              <div class="kpi">
+                <strong>02</strong>
+                <span>Mobile-first app product design</span>
+              </div>
+              <div class="kpi">
+                <strong>03</strong>
+                <span>Brand-aligned interface systems</span>
+              </div>
+              <div class="kpi">
+                <strong>04</strong>
+                <span>Launch-ready development support</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="feature-grid">
+              <article class="card reveal">
+                <div class="icon">⚡</div>
+                <h3>Fast Performance</h3>
+                <p>Pages and screens optimized for speed, responsiveness, and smooth user journeys.</p>
+              </article>
+              <article class="card reveal">
+                <div class="icon">🧠</div>
+                <h3>Smart Experience</h3>
+                <p>Structured interfaces that make content easier to understand and actions easier to take.</p>
+              </article>
+              <article class="card reveal">
+                <div class="icon">🎯</div>
+                <h3>Business Focus</h3>
+                <p>Every feature is designed to support visibility, trust, engagement, or conversions.</p>
+              </article>
+              <article class="card reveal">
+                <div class="icon">🔧</div>
+                <h3>Flexible Build</h3>
+                <p>Solutions crafted for startups, service brands, internal tools, and digital products.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="pill">Simple Process</span>
+            <h2>A clean workflow from discovery to deployment.</h2>
+          </div>
+          <p>
+            Our process keeps things clear and collaborative so your website or app moves forward with confidence, not confusion.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="card process-step reveal">
+            <span class="step-number">1</span>
+            <h3>Discover</h3>
+            <p>We define your goals, audience, and product direction to shape the right solution.</p>
+          </article>
+          <article class="card process-step reveal">
+            <span class="step-number">2</span>
+            <h3>Design</h3>
+            <p>We craft modern layouts and interface systems that feel intuitive and on-brand.</p>
+          </article>
+          <article class="card process-step reveal">
+            <span class="step-number">3</span>
+            <h3>Build</h3>
+            <p>We develop responsive websites and mobile-ready experiences with quality and speed.</p>
+          </article>
+          <article class="card process-step reveal">
+            <span class="step-number">4</span>
+            <h3>Launch</h3>
+            <p>We polish, test, refine, and help you go live with a strong digital presence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="pill">Client Impressions</span>
+            <h2>Built to look premium. Designed to work hard.</h2>
+          </div>
+          <p>
+            Sample testimonials below can be replaced with your real client feedback later.
+          </p>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="card reveal">
+            <p class="quote">“ASWAN transformed our rough concept into a website that feels polished, modern, and ready for growth.”</p>
+            <div class="author">
+              <span class="avatar">A</span>
+              <div>
+                <div>Amira H.</div>
+                <small>Startup Founder</small>
+              </div>
+            </div>
+          </article>
+          <article class="card reveal">
+            <p class="quote">“Their design direction made our mobile app idea feel real. The interface was clean, simple, and easy to present to investors.”</p>
+            <div class="author">
+              <span class="avatar">R</span>
+              <div>
+                <div>Rami S.</div>
+                <small>Product Lead</small>
+              </div>
+            </div>
+          </article>
+          <article class="card reveal">
+            <p class="quote">“Fast communication, smart design choices, and a very strong understanding of modern web experience.”</p>
+            <div class="author">
+              <span class="avatar">L</span>
+              <div>
+                <div>Lina M.</div>
+                <small>Brand Manager</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta" id="contact">
+      <div class="container">
+        <div class="cta-box reveal">
+          <span class="pill">Let’s Build</span>
+          <h2>Ready to launch your next website or mobile app?</h2>
+          <p>
+            Partner with ASWAN to create a digital presence that looks sharp, feels intuitive, and supports your business goals.
+          </p>
+          <div class="btns" style="justify-content:center;">
+            <a href="mailto:hello@aswan.com" class="btn btn-primary">Email Us</a>
+            <a href="tel:+0000000000" class="btn btn-secondary">Book a Call</a>
+          </div>
+          <div class="contact-strip">
+            <span>Website Design</span>
+            <span>•</span>
+            <span>Mobile App Development</span>
+            <span>•</span>
+            <span>UI/UX Strategy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> ASWAN. All rights reserved.</div>
+      <div>Focused on websites, mobile apps, and modern digital experiences.</div>
+    </div>
+  </footer>
+
+  <script>
+    const body = document.body;
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const year = document.getElementById('year');
+    const revealItems = document.querySelectorAll('.reveal');
+    const themeBtn = document.getElementById('themeBtn');
+
+    year.textContent = new Date().getFullYear();
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealItems.forEach(item => observer.observe(item));
+
+    function updateThemeButton() {
+      themeBtn.textContent = body.classList.contains('dark') ? '☀️' : '🌙';
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        body.classList.add('dark');
+      } else {
+        body.classList.remove('dark');
+      }
+      updateThemeButton();
+    }
+
+    const savedTheme = localStorage.getItem('aswan-theme');
+    if (savedTheme) {
+      applyTheme(savedTheme);
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(prefersDark ? 'dark' : 'light');
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const nextTheme = body.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      localStorage.setItem('aswan-theme', nextTheme);
+    });
+  </script>
+</body>
+</html>
+
+<!--
+© 2026 ASWAN. All rights reserved.
+This code and design are proprietary and may not be copied or reused without permission.
+-->
