@@ -12,6 +12,10 @@ const sections = document.querySelectorAll('main section[id]');
 const counters = document.querySelectorAll('.counter');
 const backToTop = document.getElementById('backToTop');
 const faqItems = document.querySelectorAll('.faq-item');
+const testimonialTrack = document.getElementById('testimonialTrack');
+const testimonialPrev = document.getElementById('testimonialPrev');
+const testimonialNext = document.getElementById('testimonialNext');
+
 
 year.textContent = new Date().getFullYear();
 
@@ -200,3 +204,37 @@ updateProgressBar();
 updateActiveNav();
 updateHeaderState();
 updateBackToTop();
+
+let testimonialIndex = 0;
+
+function getTestimonialStep() {
+  if (window.innerWidth >= 1280) return 33.333;
+  if (window.innerWidth >= 768) return 50;
+  return 100;
+}
+
+function updateTestimonialSlider() {
+  if (!testimonialTrack) return;
+  const step = getTestimonialStep();
+  testimonialTrack.style.transform = `translateX(-${testimonialIndex * step}%)`;
+}
+
+if (testimonialNext && testimonialPrev && testimonialTrack) {
+  testimonialNext.addEventListener('click', () => {
+    const maxIndex = window.innerWidth >= 1280 ? 0 : window.innerWidth >= 768 ? 1 : 2;
+    testimonialIndex = Math.min(testimonialIndex + 1, maxIndex);
+    updateTestimonialSlider();
+  });
+
+  testimonialPrev.addEventListener('click', () => {
+    testimonialIndex = Math.max(testimonialIndex - 1, 0);
+    updateTestimonialSlider();
+  });
+
+  window.addEventListener('resize', () => {
+    testimonialIndex = 0;
+    updateTestimonialSlider();
+  });
+
+  updateTestimonialSlider();
+}
