@@ -30,15 +30,29 @@
           },
           boxShadow: {
             soft: '0 18px 45px rgba(19, 45, 89, 0.08)',
-            glow: '0 16px 40px rgba(28, 140, 255, 0.25)'
+            glow: '0 16px 40px rgba(28, 140, 255, 0.25)',
+            glowxl: '0 20px 70px rgba(28, 140, 255, 0.18)'
           },
           backgroundImage: {
             'hero-light': 'radial-gradient(circle at top left, rgba(28,140,255,0.12), transparent 30%), radial-gradient(circle at 85% 15%, rgba(92,200,255,0.10), transparent 22%)',
             'hero-dark': 'radial-gradient(circle at top left, rgba(28,140,255,0.18), transparent 30%), radial-gradient(circle at 85% 15%, rgba(92,200,255,0.14), transparent 22%)',
             'brand-grad': 'linear-gradient(135deg, #1c8cff, #5cc8ff)',
-            'card-grad': 'linear-gradient(180deg, rgba(255,255,255,0.84), rgba(255,255,255,0.02))',
             'cta-grad': 'linear-gradient(135deg, rgba(15,79,184,1), rgba(8,45,105,1))',
             'cta-grad-dark': 'linear-gradient(135deg, rgba(16,37,79,0.95), rgba(8,18,37,0.95))'
+          },
+          animation: {
+            floaty: 'floaty 6s ease-in-out infinite',
+            pulseSoft: 'pulseSoft 3s ease-in-out infinite'
+          },
+          keyframes: {
+            floaty: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' }
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '.75' },
+              '50%': { opacity: '1' }
+            }
           }
         }
       }
@@ -47,16 +61,45 @@
   <style>
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(26px) scale(.985);
       transition: opacity .7s ease, transform .7s ease;
+      will-change: transform, opacity;
     }
     .reveal.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+    }
+    .reveal-delay-1 { transition-delay: .08s; }
+    .reveal-delay-2 { transition-delay: .16s; }
+    .reveal-delay-3 { transition-delay: .24s; }
+    .nav-link-active {
+      color: rgb(15 23 42);
+    }
+    .dark .nav-link-active {
+      color: white;
+    }
+    .progress-bar {
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .grid-glow::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(circle at center, black, transparent 80%);
+      pointer-events: none;
     }
   </style>
 </head>
 <body class="bg-slate-50 bg-hero-light text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:bg-hero-dark dark:text-slate-100">
+  <div class="fixed inset-x-0 top-0 z-[60] h-1 bg-transparent">
+    <div id="progressBar" class="progress-bar h-full bg-brand-grad shadow-glow"></div>
+  </div>
+
   <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/70">
     <div class="mx-auto flex min-h-[78px] w-[min(calc(100%-32px),1180px)] items-center justify-between gap-4">
       <a href="#home" class="flex items-center gap-3 font-extrabold tracking-[0.08em]">
@@ -67,11 +110,11 @@
       </a>
 
       <nav id="navLinks" class="absolute left-4 right-4 top-[calc(100%+10px)] hidden flex-col items-start gap-4 rounded-3xl border border-slate-200 bg-white p-5 text-sm text-slate-600 shadow-soft dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0 md:shadow-none">
-        <a href="#services" class="transition hover:text-slate-950 dark:hover:text-white">Services</a>
-        <a href="#solutions" class="transition hover:text-slate-950 dark:hover:text-white">Solutions</a>
-        <a href="#process" class="transition hover:text-slate-950 dark:hover:text-white">Process</a>
-        <a href="#reviews" class="transition hover:text-slate-950 dark:hover:text-white">Reviews</a>
-        <a href="#contact" class="transition hover:text-slate-950 dark:hover:text-white">Contact</a>
+        <a href="#services" class="nav-link transition hover:text-slate-950 dark:hover:text-white">Services</a>
+        <a href="#solutions" class="nav-link transition hover:text-slate-950 dark:hover:text-white">Solutions</a>
+        <a href="#process" class="nav-link transition hover:text-slate-950 dark:hover:text-white">Process</a>
+        <a href="#reviews" class="nav-link transition hover:text-slate-950 dark:hover:text-white">Reviews</a>
+        <a href="#contact" class="nav-link transition hover:text-slate-950 dark:hover:text-white">Contact</a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -82,11 +125,17 @@
   </header>
 
   <main>
-    <section id="home" class="py-14 md:py-16 lg:py-20">
+    <section id="home" class="relative overflow-hidden py-14 md:py-16 lg:py-20">
+      <div class="pointer-events-none absolute inset-0 opacity-60 dark:opacity-100">
+        <div class="absolute -left-16 top-10 h-72 w-72 rounded-full bg-brand-300/20 blur-3xl dark:bg-brand-500/20"></div>
+        <div class="absolute right-0 top-20 h-80 w-80 rounded-full bg-cyan-300/20 blur-3xl dark:bg-cyan-400/15"></div>
+      </div>
+      <div class="grid-glow absolute inset-0"></div>
+
       <div class="mx-auto grid w-[min(calc(100%-32px),1180px)] items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
-        <div class="reveal">
+        <div class="reveal relative">
           <span class="inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-sm text-slate-600 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
-            <span class="h-2 w-2 rounded-full bg-brand-500 shadow-[0_0_18px_rgba(28,140,255,0.8)]"></span>
+            <span class="h-2 w-2 animate-pulseSoft rounded-full bg-brand-500 shadow-[0_0_18px_rgba(28,140,255,0.8)]"></span>
             Where intelligence takes form
           </span>
 
@@ -99,31 +148,32 @@
           </p>
 
           <div class="mt-8 flex flex-wrap gap-4">
-            <a href="#contact" class="inline-flex items-center justify-center rounded-2xl bg-brand-grad px-5 py-3.5 font-bold text-white shadow-glow transition hover:-translate-y-0.5">Start Your Project</a>
+            <a href="#contact" class="inline-flex items-center justify-center rounded-2xl bg-brand-grad px-5 py-3.5 font-bold text-white shadow-glow transition duration-300 hover:-translate-y-0.5 hover:shadow-glowxl">Start Your Project</a>
             <a href="#services" class="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white/70 px-5 py-3.5 font-bold text-slate-900 backdrop-blur-xl transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-white/5 dark:text-white">Explore Services</a>
           </div>
 
           <div class="mt-8 grid gap-4 md:grid-cols-3">
-            <div class="rounded-3xl border border-slate-200 bg-white/75 p-5 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
-              <strong class="block text-2xl font-extrabold text-slate-950 dark:text-white">Web</strong>
-              <span class="mt-1 block text-sm leading-6 text-slate-600 dark:text-slate-300">Conversion-focused websites for brands, services, and startups.</span>
+            <div class="reveal reveal-delay-1 rounded-3xl border border-slate-200 bg-white/75 p-5 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
+              <strong class="counter block text-3xl font-extrabold text-slate-950 dark:text-white" data-target="12" data-suffix="+">0</strong>
+              <span class="mt-1 block text-sm leading-6 text-slate-600 dark:text-slate-300">Launch-ready website builds and premium digital experiences.</span>
             </div>
-            <div class="rounded-3xl border border-slate-200 bg-white/75 p-5 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
-              <strong class="block text-2xl font-extrabold text-slate-950 dark:text-white">Apps</strong>
-              <span class="mt-1 block text-sm leading-6 text-slate-600 dark:text-slate-300">Mobile experiences designed for speed, clarity, and engagement.</span>
+            <div class="reveal reveal-delay-2 rounded-3xl border border-slate-200 bg-white/75 p-5 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
+              <strong class="counter block text-3xl font-extrabold text-slate-950 dark:text-white" data-target="8" data-suffix="x">0</strong>
+              <span class="mt-1 block text-sm leading-6 text-slate-600 dark:text-slate-300">Faster iterations when design systems and reusable sections are aligned.</span>
             </div>
-            <div class="rounded-3xl border border-slate-200 bg-white/75 p-5 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
-              <strong class="block text-2xl font-extrabold text-slate-950 dark:text-white">UX</strong>
-              <span class="mt-1 block text-sm leading-6 text-slate-600 dark:text-slate-300">Smart interfaces shaped around users, growth, and simplicity.</span>
+            <div class="reveal reveal-delay-3 rounded-3xl border border-slate-200 bg-white/75 p-5 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
+              <strong class="counter block text-3xl font-extrabold text-slate-950 dark:text-white" data-target="100" data-suffix="%">0</strong>
+              <span class="mt-1 block text-sm leading-6 text-slate-600 dark:text-slate-300">Responsive-first layouts built to feel clean on desktop and mobile.</span>
             </div>
           </div>
         </div>
 
         <div class="reveal relative">
-          <div class="overflow-hidden rounded-[28px] border border-slate-200 bg-gradient-to-b from-white/85 to-white/10 p-6 shadow-soft backdrop-blur-xl dark:border-white/10 dark:from-white/10 dark:to-white/[0.02]">
+          <div class="absolute -inset-4 rounded-[36px] bg-gradient-to-br from-brand-300/20 to-cyan-300/10 blur-2xl dark:from-brand-500/15 dark:to-cyan-400/10"></div>
+          <div class="relative overflow-hidden rounded-[28px] border border-slate-200 bg-gradient-to-b from-white/85 to-white/10 p-6 shadow-soft backdrop-blur-xl dark:border-white/10 dark:from-white/10 dark:to-white/[0.02]">
             <div class="absolute -left-10 -top-10 h-56 w-56 rounded-full bg-brand-300/20 blur-3xl"></div>
 
-            <div class="relative overflow-hidden rounded-[24px] border border-white/40 bg-slate-50 text-slate-900">
+            <div class="animate-floaty relative overflow-hidden rounded-[24px] border border-white/40 bg-slate-50 text-slate-900">
               <div class="flex items-center justify-between border-b border-slate-200 bg-brand-50 px-4 py-3">
                 <div class="flex gap-2">
                   <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
@@ -135,7 +185,7 @@
 
               <div class="grid min-h-[390px] lg:grid-cols-[1.2fr_0.8fr]">
                 <div class="grid gap-4 bg-gradient-to-b from-white to-brand-50 p-5">
-                  <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-[0_10px_30px_rgba(44,86,150,0.08)]">
+                  <div class="rounded-3xl border border-brand-100 bg-white p-5 shadow-[0_10px_30px_rgba(44,86,150,0.08)] transition hover:-translate-y-1">
                     <div class="mb-4 h-4 w-[46%] rounded-full bg-gradient-to-r from-brand-500 to-brand-300"></div>
                     <div class="mb-2 h-2.5 rounded-full bg-slate-200"></div>
                     <div class="mb-2 h-2.5 w-[82%] rounded-full bg-slate-200"></div>
@@ -143,17 +193,17 @@
                   </div>
 
                   <div class="grid gap-3 sm:grid-cols-3">
-                    <div class="min-h-[88px] rounded-3xl border border-brand-100 bg-white p-4 shadow-[0_10px_30px_rgba(44,86,150,0.08)]">
+                    <div class="min-h-[88px] rounded-3xl border border-brand-100 bg-white p-4 shadow-[0_10px_30px_rgba(44,86,150,0.08)] transition hover:-translate-y-1">
                       <div class="mb-2 h-3 w-[70%] rounded-full bg-brand-200"></div>
                       <div class="mb-2 h-2.5 rounded-full bg-slate-200"></div>
                       <div class="h-2.5 w-[60%] rounded-full bg-slate-200"></div>
                     </div>
-                    <div class="min-h-[88px] rounded-3xl border border-brand-100 bg-white p-4 shadow-[0_10px_30px_rgba(44,86,150,0.08)]">
+                    <div class="min-h-[88px] rounded-3xl border border-brand-100 bg-white p-4 shadow-[0_10px_30px_rgba(44,86,150,0.08)] transition hover:-translate-y-1">
                       <div class="mb-2 h-3 w-[70%] rounded-full bg-brand-200"></div>
                       <div class="mb-2 h-2.5 rounded-full bg-slate-200"></div>
                       <div class="h-2.5 w-[50%] rounded-full bg-slate-200"></div>
                     </div>
-                    <div class="min-h-[88px] rounded-3xl border border-brand-100 bg-white p-4 shadow-[0_10px_30px_rgba(44,86,150,0.08)]">
+                    <div class="min-h-[88px] rounded-3xl border border-brand-100 bg-white p-4 shadow-[0_10px_30px_rgba(44,86,150,0.08)] transition hover:-translate-y-1">
                       <div class="mb-2 h-3 w-[70%] rounded-full bg-brand-200"></div>
                       <div class="mb-2 h-2.5 rounded-full bg-slate-200"></div>
                       <div class="h-2.5 w-[65%] rounded-full bg-slate-200"></div>
@@ -162,7 +212,7 @@
                 </div>
 
                 <div class="grid place-items-center border-t border-slate-200 bg-brand-50 p-6 lg:border-l lg:border-t-0">
-                  <div class="h-[420px] w-full max-w-[220px] rounded-[34px] border border-white/20 bg-gradient-to-b from-slate-900 to-blue-950 p-3 text-white shadow-xl">
+                  <div class="h-[420px] w-full max-w-[220px] rounded-[34px] border border-white/20 bg-gradient-to-b from-slate-900 to-blue-950 p-3 text-white shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(15,23,42,0.35)]">
                     <div class="relative h-full overflow-hidden rounded-[26px] bg-gradient-to-b from-slate-50 to-blue-50 p-4 text-slate-900">
                       <div class="absolute -right-5 -top-5 h-28 w-28 rounded-full bg-brand-300/20"></div>
                       <span class="mb-4 inline-block rounded-full bg-brand-100 px-3 py-2 text-xs font-medium text-brand-800">Mobile App UI</span>
@@ -205,8 +255,8 @@
         </div>
 
         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand-300/60 dark:border-white/10 dark:bg-white/5">
-            <div class="mb-5 grid h-13 w-13 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl dark:border-white/10">🌐</div>
+          <article class="group reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-brand-300/60 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
+            <div class="mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl transition duration-300 group-hover:scale-110 dark:border-white/10">🌐</div>
             <h3 class="text-2xl font-bold text-slate-950 dark:text-white">Website Design & Development</h3>
             <p class="mt-3 text-slate-600 dark:text-slate-300">Beautiful, responsive websites tailored to your brand and designed to convert visitors into customers.</p>
             <ul class="mt-4 list-disc space-y-2 pl-5 text-slate-600 dark:text-slate-300">
@@ -216,8 +266,8 @@
             </ul>
           </article>
 
-          <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand-300/60 dark:border-white/10 dark:bg-white/5">
-            <div class="mb-5 grid h-13 w-13 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl dark:border-white/10">📱</div>
+          <article class="group reveal reveal-delay-1 rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-brand-300/60 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
+            <div class="mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl transition duration-300 group-hover:scale-110 dark:border-white/10">📱</div>
             <h3 class="text-2xl font-bold text-slate-950 dark:text-white">Mobile App Creation</h3>
             <p class="mt-3 text-slate-600 dark:text-slate-300">Custom app experiences for iOS and Android with clean design, smooth navigation, and user-centered flows.</p>
             <ul class="mt-4 list-disc space-y-2 pl-5 text-slate-600 dark:text-slate-300">
@@ -227,8 +277,8 @@
             </ul>
           </article>
 
-          <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand-300/60 dark:border-white/10 dark:bg-white/5 md:col-span-2 xl:col-span-1">
-            <div class="mb-5 grid h-13 w-13 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl dark:border-white/10">✨</div>
+          <article class="group reveal reveal-delay-2 rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-brand-300/60 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5 md:col-span-2 xl:col-span-1">
+            <div class="mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl transition duration-300 group-hover:scale-110 dark:border-white/10">✨</div>
             <h3 class="text-2xl font-bold text-slate-950 dark:text-white">UI/UX Design Systems</h3>
             <p class="mt-3 text-slate-600 dark:text-slate-300">Consistent interfaces and smarter interaction design that help your product feel premium and easy to use.</p>
             <ul class="mt-4 list-disc space-y-2 pl-5 text-slate-600 dark:text-slate-300">
@@ -253,19 +303,19 @@
             <p class="mt-4 text-slate-600 dark:text-slate-300">ASWAN works with founders, startups, and established companies to create products that not only look good, but also support business goals. Every page, every screen, and every interaction is built with intention.</p>
 
             <div class="mt-6 grid gap-4 sm:grid-cols-2">
-              <div class="rounded-3xl border border-slate-200 bg-slate-50/90 p-5 dark:border-white/10 dark:bg-white/5">
+              <div class="rounded-3xl border border-slate-200 bg-slate-50/90 p-5 transition hover:-translate-y-1 dark:border-white/10 dark:bg-white/5">
                 <strong class="block text-2xl font-black text-slate-950 dark:text-white">01</strong>
                 <span class="mt-1 block text-sm text-slate-600 dark:text-slate-300">Strategy-led website planning</span>
               </div>
-              <div class="rounded-3xl border border-slate-200 bg-slate-50/90 p-5 dark:border-white/10 dark:bg-white/5">
+              <div class="rounded-3xl border border-slate-200 bg-slate-50/90 p-5 transition hover:-translate-y-1 dark:border-white/10 dark:bg-white/5">
                 <strong class="block text-2xl font-black text-slate-950 dark:text-white">02</strong>
                 <span class="mt-1 block text-sm text-slate-600 dark:text-slate-300">Mobile-first app product design</span>
               </div>
-              <div class="rounded-3xl border border-slate-200 bg-slate-50/90 p-5 dark:border-white/10 dark:bg-white/5">
+              <div class="rounded-3xl border border-slate-200 bg-slate-50/90 p-5 transition hover:-translate-y-1 dark:border-white/10 dark:bg-white/5">
                 <strong class="block text-2xl font-black text-slate-950 dark:text-white">03</strong>
                 <span class="mt-1 block text-sm text-slate-600 dark:text-slate-300">Brand-aligned interface systems</span>
               </div>
-              <div class="rounded-3xl border border-slate-200 bg-slate-50/90 p-5 dark:border-white/10 dark:bg-white/5">
+              <div class="rounded-3xl border border-slate-200 bg-slate-50/90 p-5 transition hover:-translate-y-1 dark:border-white/10 dark:bg-white/5">
                 <strong class="block text-2xl font-black text-slate-950 dark:text-white">04</strong>
                 <span class="mt-1 block text-sm text-slate-600 dark:text-slate-300">Launch-ready development support</span>
               </div>
@@ -273,23 +323,23 @@
           </div>
 
           <div class="grid gap-5 sm:grid-cols-2">
-            <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand-300/60 dark:border-white/10 dark:bg-white/5">
-              <div class="mb-5 grid h-13 w-13 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl dark:border-white/10">⚡</div>
+            <article class="group reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-brand-300/60 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
+              <div class="mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl transition duration-300 group-hover:scale-110 dark:border-white/10">⚡</div>
               <h3 class="text-xl font-bold text-slate-950 dark:text-white">Fast Performance</h3>
               <p class="mt-3 text-slate-600 dark:text-slate-300">Pages and screens optimized for speed, responsiveness, and smooth user journeys.</p>
             </article>
-            <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand-300/60 dark:border-white/10 dark:bg-white/5">
-              <div class="mb-5 grid h-13 w-13 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl dark:border-white/10">🧠</div>
+            <article class="group reveal reveal-delay-1 rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-brand-300/60 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
+              <div class="mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl transition duration-300 group-hover:scale-110 dark:border-white/10">🧠</div>
               <h3 class="text-xl font-bold text-slate-950 dark:text-white">Smart Experience</h3>
               <p class="mt-3 text-slate-600 dark:text-slate-300">Structured interfaces that make content easier to understand and actions easier to take.</p>
             </article>
-            <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand-300/60 dark:border-white/10 dark:bg-white/5">
-              <div class="mb-5 grid h-13 w-13 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl dark:border-white/10">🎯</div>
+            <article class="group reveal reveal-delay-2 rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-brand-300/60 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
+              <div class="mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl transition duration-300 group-hover:scale-110 dark:border-white/10">🎯</div>
               <h3 class="text-xl font-bold text-slate-950 dark:text-white">Business Focus</h3>
               <p class="mt-3 text-slate-600 dark:text-slate-300">Every feature is designed to support visibility, trust, engagement, or conversions.</p>
             </article>
-            <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand-300/60 dark:border-white/10 dark:bg-white/5">
-              <div class="mb-5 grid h-13 w-13 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl dark:border-white/10">🔧</div>
+            <article class="group reveal reveal-delay-3 rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-brand-300/60 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
+              <div class="mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/15 text-xl transition duration-300 group-hover:scale-110 dark:border-white/10">🔧</div>
               <h3 class="text-xl font-bold text-slate-950 dark:text-white">Flexible Build</h3>
               <p class="mt-3 text-slate-600 dark:text-slate-300">Solutions crafted for startups, service brands, internal tools, and digital products.</p>
             </article>
@@ -312,22 +362,22 @@
         </div>
 
         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand-300/60 dark:border-white/10 dark:bg-white/5">
+          <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
             <span class="mb-4 grid h-11 w-11 place-items-center rounded-full bg-brand-grad font-extrabold text-white shadow-glow">1</span>
             <h3 class="text-xl font-bold text-slate-950 dark:text-white">Discover</h3>
             <p class="mt-3 text-slate-600 dark:text-slate-300">We define your goals, audience, and product direction to shape the right solution.</p>
           </article>
-          <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand-300/60 dark:border-white/10 dark:bg-white/5">
+          <article class="reveal reveal-delay-1 rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
             <span class="mb-4 grid h-11 w-11 place-items-center rounded-full bg-brand-grad font-extrabold text-white shadow-glow">2</span>
             <h3 class="text-xl font-bold text-slate-950 dark:text-white">Design</h3>
             <p class="mt-3 text-slate-600 dark:text-slate-300">We craft modern layouts and interface systems that feel intuitive and on-brand.</p>
           </article>
-          <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand-300/60 dark:border-white/10 dark:bg-white/5">
+          <article class="reveal reveal-delay-2 rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
             <span class="mb-4 grid h-11 w-11 place-items-center rounded-full bg-brand-grad font-extrabold text-white shadow-glow">3</span>
             <h3 class="text-xl font-bold text-slate-950 dark:text-white">Build</h3>
             <p class="mt-3 text-slate-600 dark:text-slate-300">We develop responsive websites and mobile-ready experiences with quality and speed.</p>
           </article>
-          <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition hover:-translate-y-1 hover:border-brand-300/60 dark:border-white/10 dark:bg-white/5">
+          <article class="reveal reveal-delay-3 rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
             <span class="mb-4 grid h-11 w-11 place-items-center rounded-full bg-brand-grad font-extrabold text-white shadow-glow">4</span>
             <h3 class="text-xl font-bold text-slate-950 dark:text-white">Launch</h3>
             <p class="mt-3 text-slate-600 dark:text-slate-300">We polish, test, refine, and help you go live with a strong digital presence.</p>
@@ -350,7 +400,7 @@
         </div>
 
         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
+          <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
             <p class="text-slate-600 dark:text-slate-300">“ASWAN transformed our rough concept into a website that feels polished, modern, and ready for growth.”</p>
             <div class="mt-5 flex items-center gap-3 font-bold text-slate-950 dark:text-white">
               <span class="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/20 dark:border-white/10">A</span>
@@ -360,7 +410,7 @@
               </div>
             </div>
           </article>
-          <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
+          <article class="reveal reveal-delay-1 rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
             <p class="text-slate-600 dark:text-slate-300">“Their design direction made our mobile app idea feel real. The interface was clean, simple, and easy to present to investors.”</p>
             <div class="mt-5 flex items-center gap-3 font-bold text-slate-950 dark:text-white">
               <span class="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/20 dark:border-white/10">R</span>
@@ -370,7 +420,7 @@
               </div>
             </div>
           </article>
-          <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-white/5 md:col-span-2 xl:col-span-1">
+          <article class="reveal reveal-delay-2 rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5 md:col-span-2 xl:col-span-1">
             <p class="text-slate-600 dark:text-slate-300">“Fast communication, smart design choices, and a very strong understanding of modern web experience.”</p>
             <div class="mt-5 flex items-center gap-3 font-bold text-slate-950 dark:text-white">
               <span class="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/20 dark:border-white/10">L</span>
@@ -399,7 +449,7 @@
             <p class="mx-auto mt-4 max-w-3xl text-slate-200">Partner with ASWAN to create a digital presence that looks sharp, feels intuitive, and supports your business goals.</p>
 
             <div class="mt-8 flex flex-wrap justify-center gap-4">
-              <a href="mailto:hello@aswan.com" class="inline-flex items-center justify-center rounded-2xl bg-brand-grad px-5 py-3.5 font-bold text-white shadow-glow transition hover:-translate-y-0.5">Email Us</a>
+              <a href="mailto:hello@aswan.com" class="inline-flex items-center justify-center rounded-2xl bg-brand-grad px-5 py-3.5 font-bold text-white shadow-glow transition duration-300 hover:-translate-y-0.5 hover:shadow-glowxl">Email Us</a>
               <a href="tel:+0000000000" class="inline-flex items-center justify-center rounded-2xl border border-white/20 bg-white/10 px-5 py-3.5 font-bold text-white backdrop-blur-xl transition hover:-translate-y-0.5">Book a Call</a>
             </div>
 
@@ -431,6 +481,10 @@
     const year = document.getElementById('year');
     const revealItems = document.querySelectorAll('.reveal');
     const themeBtn = document.getElementById('themeBtn');
+    const progressBar = document.getElementById('progressBar');
+    const navAnchors = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section[id]');
+    const counters = document.querySelectorAll('.counter');
 
     year.textContent = new Date().getFullYear();
 
@@ -447,17 +501,6 @@
         }
       });
     });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    revealItems.forEach(item => observer.observe(item));
 
     function updateThemeButton() {
       themeBtn.textContent = root.classList.contains('dark') ? '☀️' : '🌙';
@@ -480,12 +523,96 @@
       applyTheme(prefersDark ? 'dark' : 'light');
     }
 
-    
     themeBtn.addEventListener('click', () => {
       const nextTheme = root.classList.contains('dark') ? 'light' : 'dark';
       applyTheme(nextTheme);
       localStorage.setItem('aswan-theme', nextTheme);
     });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealItems.forEach(item => revealObserver.observe(item));
+
+    function animateCounter(counter) {
+      const target = Number(counter.dataset.target || 0);
+      const suffix = counter.dataset.suffix || '';
+      const duration = 1400;
+      const startTime = performance.now();
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(target * eased);
+        counter.textContent = `${current}${suffix}`;
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          if (!counter.dataset.counted) {
+            counter.dataset.counted = 'true';
+            animateCounter(counter);
+          }
+          counterObserver.unobserve(counter);
+        }
+      });
+    }, { threshold: 0.6 });
+
+    counters.forEach(counter => counterObserver.observe(counter));
+
+    function updateProgressBar() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+      progressBar.style.transform = `scaleX(${progress})`;
+    }
+
+    function updateActiveNav() {
+      let currentId = '';
+
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 140 && rect.bottom >= 140) {
+          currentId = section.id;
+        }
+      });
+
+      navAnchors.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === `#${currentId}`) {
+          link.classList.add('nav-link-active');
+        } else {
+          link.classList.remove('nav-link-active');
+        }
+      });
+    }
+
+    function handleScrollEffects() {
+      updateProgressBar();
+      updateActiveNav();
+    }
+
+    window.addEventListener('scroll', handleScrollEffects, { passive: true });
+    window.addEventListener('load', handleScrollEffects);
+    window.addEventListener('resize', updateActiveNav);
+
+    updateProgressBar();
+    updateActiveNav();
   </script>
 </body>
 </html>
