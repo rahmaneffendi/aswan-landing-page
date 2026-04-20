@@ -562,8 +562,9 @@
           <p class="max-w-2xl text-slate-600 dark:text-slate-300">Sample testimonials below can be replaced with your real client feedback later.</p>
         </div>
 
-        <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          <article class="reveal rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
+      <div class="reveal relative overflow-hidden">
+        <div id="testimonialTrack" class="flex gap-5 transition-transform duration-500 ease-out">
+          <article class="min-w-full rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-white/5 md:min-w-[calc(50%-10px)] xl:min-w-[calc(33.333%-14px)]">
             <p class="text-slate-600 dark:text-slate-300">“ASWAN transformed our rough concept into a website that feels polished, modern, and ready for growth.”</p>
             <div class="mt-5 flex items-center gap-3 font-bold text-slate-950 dark:text-white">
               <span class="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/20 dark:border-white/10">A</span>
@@ -573,7 +574,8 @@
               </div>
             </div>
           </article>
-          <article class="reveal reveal-delay-1 rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5">
+
+          <article class="min-w-full rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-white/5 md:min-w-[calc(50%-10px)] xl:min-w-[calc(33.333%-14px)]">
             <p class="text-slate-600 dark:text-slate-300">“Their design direction made our mobile app idea feel real. The interface was clean, simple, and easy to present to investors.”</p>
             <div class="mt-5 flex items-center gap-3 font-bold text-slate-950 dark:text-white">
               <span class="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/20 dark:border-white/10">R</span>
@@ -583,7 +585,8 @@
               </div>
             </div>
           </article>
-          <article class="reveal reveal-delay-2 rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glowxl dark:border-white/10 dark:bg-white/5 md:col-span-2 xl:col-span-1">
+
+          <article class="min-w-full rounded-[22px] border border-slate-200 bg-white/75 p-7 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-white/5 md:min-w-[calc(50%-10px)] xl:min-w-[calc(33.333%-14px)]">
             <p class="text-slate-600 dark:text-slate-300">“Fast communication, smart design choices, and a very strong understanding of modern web experience.”</p>
             <div class="mt-5 flex items-center gap-3 font-bold text-slate-950 dark:text-white">
               <span class="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-gradient-to-br from-brand-300/30 to-brand-500/20 dark:border-white/10">L</span>
@@ -594,6 +597,12 @@
             </div>
           </article>
         </div>
+
+        <div class="mt-6 flex items-center justify-center gap-3">
+          <button id="testimonialPrev" class="rounded-xl border border-slate-200 px-4 py-2 transition hover:bg-white dark:border-white/10 dark:hover:bg-white/5">←</button>
+          <button id="testimonialNext" class="rounded-xl border border-slate-200 px-4 py-2 transition hover:bg-white dark:border-white/10 dark:hover:bg-white/5">→</button>
+        </div>
+      </div>
       </div>
     </section>
     <section id="faq" class="py-20 md:py-24">
